@@ -2480,6 +2480,21 @@ var NB = (function () {
     }
     bub.addEventListener('pointerup', up); bub.addEventListener('pointercancel', up);
     bub.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); togglePop(); } });
+    /* sound effects (Web Audio, no files): notify = 3-note glass chime, open = soft rising pop, close = soft falling pop */
+    var AC = null;
+    function ac() { var A = window.AudioContext || window.webkitAudioContext; if (!A) return null; if (!AC) AC = new A(); if (AC.state === 'suspended') AC.resume(); return AC; }
+    document.addEventListener('pointerdown', function () { if (state.admin) ac(); }, { once: false, passive: true });   // browsers allow sound only after the first tap/click
+    function tone(c, f1, f2, at, dur, vol, type) {
+        var o = c.createOscillator(), g = c.createGain(), t0 = c.currentTime + at;
+        o.type = type || 'sine'; o.frequency.setValueAtTime(f1, t0); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t0 + dur * .8);
+        g.gain.setValueAtTime(.0001, t0); g.gain.exponentialRampToValueAtTime(vol, t0 + .015); g.gain.exponentialRampToValueAtTime(.0001, t0 + dur);
+        o.connect(g); g.connect(c.destination); o.start(t0); o.stop(t0 + dur + .02);
+    }
+    function sfx(kind) { try { var c = ac(); if (!c) return;
+        if (kind === 'notify') { tone(c, 1046.5, 0, 0, .5, .10); tone(c, 1318.5, 0, .11, .5, .09); tone(c, 1568, 0, .22, .7, .09); tone(c, 2093, 0, .22, .6, .025, 'triangle'); }
+        if (kind === 'open') { tone(c, 520, 980, 0, .16, .07); tone(c, 1560, 0, .05, .18, .025, 'triangle'); }
+        if (kind === 'close') { tone(c, 760, 380, 0, .14, .05); }
+    } catch (e) { } }
     function list() { return Array.from(IDX.byId.values()).filter(function (it) { return it.status === 'new'; }).sort(function (a, b) { return b.created - a.created; }); }
     function render() {
         var on = !!state.admin, was = bub.classList.contains('on'); bub.classList.toggle('on', on); if (!on) { closePop(); return; } if (!was) home();
@@ -2503,9 +2518,9 @@ var NB = (function () {
         pop.style.left = clamp(x, 12, W - pw - 12) + 'px'; pop.style.top = clamp(y, 12, H - ph - 12) + 'px';
         pop.style.transformOrigin = (r.left + SZ / 2 - x) + 'px ' + (r.top + SZ / 2 - y) + 'px';
     }
-    function openPop() { render(); pop.classList.remove('closing'); pop.classList.add('on'); placePop(); bub.classList.add('open');
+    function openPop() { sfx('open'); render(); pop.classList.remove('closing'); pop.classList.add('on'); placePop(); bub.classList.add('open');
         seen = Date.now(); try { localStorage.setItem(SEEN, seen); } catch (e) { } }
-    function closePop() { if (!pop.classList.contains('on')) return; pop.classList.add('closing'); bub.classList.remove('open');
+    function closePop() { if (!pop.classList.contains('on')) return; sfx('close'); pop.classList.add('closing'); bub.classList.remove('open');
         setTimeout(function () { pop.classList.remove('on', 'closing'); render(); }, 200); }
     function togglePop() { pop.classList.contains('on') ? closePop() : openPop(); }
     pop.addEventListener('click', function (e) {
@@ -2521,8 +2536,7 @@ var NB = (function () {
         bub.classList.remove('ping'); void bub.offsetWidth; bub.classList.add('ping');
         toast('🔔 ' + T('nb.ping', it.no + ' · ' + it.topic));
         try { if (window.Notification && Notification.permission === 'granted' && document.hidden) new Notification('CRM CHECKUP · ' + it.no, { body: it.topic + '\n' + it.name + ' · ' + it.dept, tag: it.id }); } catch (e) { }
-        try { var A = window.AudioContext || window.webkitAudioContext; if (A) { var ac = NB._ac || (NB._ac = new A()), o = ac.createOscillator(), g = ac.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(880, ac.currentTime); o.frequency.setValueAtTime(1320, ac.currentTime + .12);
-            g.gain.setValueAtTime(.0001, ac.currentTime); g.gain.exponentialRampToValueAtTime(.12, ac.currentTime + .02); g.gain.exponentialRampToValueAtTime(.0001, ac.currentTime + .35); o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime + .36); } } catch (e) { }
+        sfx('notify');
     }
     setInterval(function () { if (state.admin) render(); }, 30000);   // "x min ago" and the 5-minute late colour stay fresh
     home(); applyI18n && applyI18n();
