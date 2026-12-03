@@ -845,10 +845,12 @@ html.light .nb-pop.glass { background: linear-gradient(160deg, rgba(255,255,255,
 .nb-h i { width: 8px; height: 8px; border-radius: 50%; background: #fbbf24; box-shadow: 0 0 0 4px rgba(251,191,36,.2); }
 .nb-h em { font-style: normal; font-weight: 900; font-size: 12px; padding: 1px 8px; border-radius: 999px; background: rgba(251,191,36,.2); color: #fde68a; }
 .nb-x { width: 28px; height: 28px; border-radius: 50%; border: 0; background: rgba(255,255,255,.12); color: var(--ink); font-size: 18px; line-height: 1; cursor: pointer; }
-.nb-list { overflow: auto; display: flex; flex-direction: column; gap: 6px; padding: 2px; overscroll-behavior: contain; }
-.nb-r { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px; width: 100%; text-align: left; padding: 9px 10px; border-radius: 14px; border: 1px solid rgba(255,255,255,.08);
+.nb-list { overflow-x: hidden; overflow-y: auto; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.25) transparent; display: flex; flex-direction: column; gap: 6px; padding: 2px; overscroll-behavior: contain; }
+.nb-r { box-sizing: border-box; min-width: 0; max-width: 100%; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px; width: 100%; text-align: left; padding: 9px 10px; border-radius: 14px; border: 1px solid rgba(255,255,255,.08);
     background: rgba(255,255,255,.06); color: var(--ink); cursor: pointer; animation: nbRow .35s cubic-bezier(.2,.8,.2,1) both; transition: background .15s ease, transform .2s cubic-bezier(.34,1.56,.64,1); }
-.nb-r:hover { background: rgba(255,255,255,.14); transform: translateX(3px); }
+.nb-r:hover { background: rgba(255,255,255,.14); transform: scale(1.015); }
+.nb-list::-webkit-scrollbar { width: 6px; height: 0; } .nb-list::-webkit-scrollbar-thumb { background: rgba(255,255,255,.25); border-radius: 6px; } .nb-list::-webkit-scrollbar-track { background: transparent; }
+html.light .nb-list::-webkit-scrollbar-thumb { background: rgba(15,23,42,.2); }
 .nb-r.lt { border-color: rgba(248,113,113,.45); background: rgba(239,68,68,.10); }
 @keyframes nbRow { from { opacity: 0; transform: translateY(6px); } }
 .nb-sys { min-width: 76px; text-align: center; font-size: 10px; font-weight: 900; padding: 4px 7px; border-radius: 8px; color: #fff; background: var(--c); }
@@ -2484,15 +2486,20 @@ var NB = (function () {
     var AC = null;
     function ac() { var A = window.AudioContext || window.webkitAudioContext; if (!A) return null; if (!AC) AC = new A(); if (AC.state === 'suspended') AC.resume(); return AC; }
     document.addEventListener('pointerdown', function () { if (state.admin) ac(); }, { once: false, passive: true });   // browsers allow sound only after the first tap/click
+    var BUS = null;
+    function bus(c) {   // limiter: loud but no crackle when the notes overlap
+        if (BUS) return BUS; var k = c.createDynamicsCompressor(); k.threshold.value = -6; k.knee.value = 6; k.ratio.value = 12; k.attack.value = .002; k.release.value = .15;
+        var m = c.createGain(); m.gain.value = 1.6; k.connect(m); m.connect(c.destination); return (BUS = k);
+    }
     function tone(c, f1, f2, at, dur, vol, type) {
         var o = c.createOscillator(), g = c.createGain(), t0 = c.currentTime + at;
         o.type = type || 'sine'; o.frequency.setValueAtTime(f1, t0); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t0 + dur * .8);
         g.gain.setValueAtTime(.0001, t0); g.gain.exponentialRampToValueAtTime(vol, t0 + .015); g.gain.exponentialRampToValueAtTime(.0001, t0 + dur);
-        o.connect(g); g.connect(c.destination); o.start(t0); o.stop(t0 + dur + .02);
+        o.connect(g); g.connect(bus(c)); o.start(t0); o.stop(t0 + dur + .02);
     }
     function sfx(kind) { try { var c = ac(); if (!c) return;
-        if (kind === 'notify') for (var r = 0; r < 3; r++) { var s = r * .95;   // chime x3, twice as loud
-            tone(c, 1046.5, 0, s, .5, .20); tone(c, 1318.5, 0, s + .11, .5, .18); tone(c, 1568, 0, s + .22, .7, .18); tone(c, 2093, 0, s + .22, .6, .05, 'triangle'); }
+        if (kind === 'notify') for (var r = 0; r < 3; r++) { var s = r * .95;   // chime x3, 4x the first volume (a limiter keeps it clean)
+            tone(c, 1046.5, 0, s, .5, .40); tone(c, 1318.5, 0, s + .11, .5, .36); tone(c, 1568, 0, s + .22, .7, .36); tone(c, 2093, 0, s + .22, .6, .10, 'triangle'); }
         if (kind === 'open') { tone(c, 520, 980, 0, .16, .07); tone(c, 1560, 0, .05, .18, .025, 'triangle'); }
         if (kind === 'close') { tone(c, 760, 380, 0, .14, .05); }
     } catch (e) { } }
