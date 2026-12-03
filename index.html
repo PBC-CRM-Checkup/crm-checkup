@@ -805,6 +805,10 @@ html.light .toast.err { color: #fff; }
 @keyframes lkPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(249,115,22,.55); } 50% { box-shadow: 0 0 0 5px rgba(249,115,22,0); } }
 .f-link .in { border-color: rgba(249,115,22,.55); background-image: linear-gradient(90deg, rgba(249,115,22,.10), transparent 60%); }
 .f-link .in:focus { border-color: #fb923c; box-shadow: 0 0 0 3px rgba(249,115,22,.25); }
+.lk-how { margin-top: 6px; font-size: 11.5px; line-height: 1.7; color: var(--ink2); }
+.lk-how b { display: inline-grid; place-items: center; width: 16px; height: 16px; border-radius: 50%; background: #f97316; color: #fff; font-size: 10px; margin-right: 2px; }
+.lk-how i { font-style: normal; opacity: .5; margin: 0 2px; }
+.lk-how kbd { font: 700 10.5px/1 inherit; padding: 2px 5px; border-radius: 5px; border: 1px solid var(--line); background: rgba(255,255,255,.08); }
 /* ===================== PHONE & SMALL SCREENS ===================== */
 html, body { max-width: 100%; overflow-x: hidden; }
 .modal { padding: max(8px, env(safe-area-inset-top)) 8px max(8px, env(safe-area-inset-bottom)); }
@@ -1026,7 +1030,7 @@ html, body { max-width: 100%; overflow-x: hidden; }
                         <button type="button" data-p="Normal" class="on" style="--pc: var(--normal)"><i></i>Normal</button>
                         <button type="button" data-p="Urgent" style="--pc: var(--urgent)"><i></i>Urgent</button>
                     </div></div>
-                <div class="f f-link"><label class="lbl"><span data-i="r.link"></span> <em>*</em> <span class="lk-badge" data-i="r.linkimp"></span></label><input class="in" id="iLink" type="url" inputmode="url" autocomplete="off" placeholder="https://... (คัดลอกจากแถบที่อยู่ของหน้าที่มีปัญหา)" data-ip="r.linkph" /></div>
+                <div class="f f-link"><label class="lbl"><span data-i="r.link"></span> <em>*</em> <span class="lk-badge" data-i="r.linkimp"></span></label><input class="in" id="iLink" type="url" inputmode="url" autocomplete="off" placeholder="https://... (คัดลอกจากแถบที่อยู่ของหน้าที่มีปัญหา)" data-ip="r.linkph" /><div class="lk-how" data-ih="r.linkhow"></div></div>
             </div>
             <div class="f"><label class="lbl"><span data-i="r.anydesk"></span> <em>*</em> <span class="ad-badge">AnyDesk</span></label>
                 <div class="ad-in"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2.5l9.5 9.5-9.5 9.5L2.5 12z" fill="#ef443b"/><path d="M12 7.5l4.5 4.5-4.5 4.5L7.5 12z" fill="#fff"/></svg>
@@ -1149,7 +1153,7 @@ var I18N = {
     'r.pickdept': ['เลือกแผนกก่อน แล้วรายชื่อจะแสดงที่นี่', 'Pick a department and the names appear here'],
     'r.topic': ['หัวข้อ', 'Topic'], 'r.topic.ph': ['เช่น หน้า Calendar โหลดช้า / ปุ่ม Approve ไม่แสดง', 'e.g. Calendar page is slow / Approve button missing'],
     'r.desc': ['รายละเอียด', 'Description'], 'r.desc.ph': ['อธิบายปัญหา ขั้นตอนที่ทำ และผลที่เกิดขึ้น', 'What happened, the steps you took and the result'],
-    'r.prio': ['ความเร่งด่วน', 'Priority'], 'r.link': ['ลิงก์หน้าที่มีปัญหา', 'Link of the page with the problem'], 'r.linkimp': ['สำคัญ', 'Important'], 'r.linkph': ['https://...  วางลิงก์จากแถบที่อยู่ของหน้าที่มีปัญหา', 'https://...  paste the address of the page with the problem'], 'g.link': ['◀ กรุณาใส่ลิงก์หน้าที่มีปัญหา', '◀ Please paste the link of the page'], 'm.link': ['กรุณาใส่ลิงก์หน้าที่มีปัญหา (คัดลอกจากแถบที่อยู่ของเบราว์เซอร์)', 'Please paste the link of the page with the problem (copy it from the browser address bar)'], 'r.person': ['ผู้แจ้ง', 'Person report'], 'r.deptf': ['แผนก', 'Department'],
+    'r.prio': ['ความเร่งด่วน', 'Priority'], 'r.link': ['ลิงก์หน้าที่มีปัญหา', 'Link of the page with the problem'], 'r.linkimp': ['สำคัญ', 'Important'], 'r.linkhow': ['<b>1</b> เปิดหน้าที่มีปัญหา <i>›</i> <b>2</b> คลิกแถบที่อยู่ด้านบน <i>›</i> <b>3</b> กด <kbd>Ctrl</kbd>+<kbd>C</kbd> <i>›</i> <b>4</b> กลับมาวางที่นี่ <kbd>Ctrl</kbd>+<kbd>V</kbd>', '<b>1</b> Open the page with the problem <i>›</i> <b>2</b> Click the address bar <i>›</i> <b>3</b> Press <kbd>Ctrl</kbd>+<kbd>C</kbd> <i>›</i> <b>4</b> Paste here <kbd>Ctrl</kbd>+<kbd>V</kbd>'], 'r.linkph': ['https://...  วางลิงก์จากแถบที่อยู่ของหน้าที่มีปัญหา', 'https://...  paste the address of the page with the problem'], 'g.link': ['◀ กรุณาใส่ลิงก์หน้าที่มีปัญหา', '◀ Please paste the link of the page'], 'm.link': ['กรุณาใส่ลิงก์หน้าที่มีปัญหา (คัดลอกจากแถบที่อยู่ของเบราว์เซอร์)', 'Please paste the link of the page with the problem (copy it from the browser address bar)'], 'r.person': ['ผู้แจ้ง', 'Person report'], 'r.deptf': ['แผนก', 'Department'],
     'r.shots': ['ภาพหน้าจอ (หลายภาพได้)', 'Screen capture (several allowed)'],
     'r.paste': ['กด <kbd>PrtSc</kbd> แล้ว <kbd>Ctrl</kbd>+<kbd>V</kbd> ที่นี่ · ลากไฟล์มาวาง · หรือ', 'Press <kbd>PrtSc</kbd> then <kbd>Ctrl</kbd>+<kbd>V</kbd> here · drop files · or'],
     'r.pick': ['เลือกไฟล์', 'Choose files'], 'r.check': ['ตรวจสอบรายละเอียดก่อนยืนยัน', 'Please check before you confirm'],
