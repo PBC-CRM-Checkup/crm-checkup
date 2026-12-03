@@ -2491,7 +2491,8 @@ var NB = (function () {
         o.connect(g); g.connect(c.destination); o.start(t0); o.stop(t0 + dur + .02);
     }
     function sfx(kind) { try { var c = ac(); if (!c) return;
-        if (kind === 'notify') { tone(c, 1046.5, 0, 0, .5, .10); tone(c, 1318.5, 0, .11, .5, .09); tone(c, 1568, 0, .22, .7, .09); tone(c, 2093, 0, .22, .6, .025, 'triangle'); }
+        if (kind === 'notify') for (var r = 0; r < 3; r++) { var s = r * .95;   // chime x3, twice as loud
+            tone(c, 1046.5, 0, s, .5, .20); tone(c, 1318.5, 0, s + .11, .5, .18); tone(c, 1568, 0, s + .22, .7, .18); tone(c, 2093, 0, s + .22, .6, .05, 'triangle'); }
         if (kind === 'open') { tone(c, 520, 980, 0, .16, .07); tone(c, 1560, 0, .05, .18, .025, 'triangle'); }
         if (kind === 'close') { tone(c, 760, 380, 0, .14, .05); }
     } catch (e) { } }
