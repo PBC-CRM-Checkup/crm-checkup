@@ -800,6 +800,54 @@ html.light .card:hover .card-bg { opacity: .3; }
 .toast.err { color: #fff; background: linear-gradient(135deg, rgba(239,68,68,.95), rgba(220,38,38,.92)); border-color: rgba(255,255,255,.5); box-shadow: 0 12px 30px rgba(239,68,68,.45); animation: toastShake .45s cubic-bezier(.36,.07,.19,.97); }
 @keyframes toastShake { 20%, 60% { margin-left: -6px; } 40%, 80% { margin-left: 6px; } }
 html.light .toast.err { color: #fff; }
+/* link of the page with the problem: highlighted as important */
+.lk-badge { display: inline-block; margin-left: 4px; padding: 2px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 800; color: #fff; background: linear-gradient(90deg, #f97316, #ef4444); vertical-align: 1px; animation: lkPulse 1.6s ease-in-out infinite; }
+@keyframes lkPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(249,115,22,.55); } 50% { box-shadow: 0 0 0 5px rgba(249,115,22,0); } }
+.f-link .in { border-color: rgba(249,115,22,.55); background-image: linear-gradient(90deg, rgba(249,115,22,.10), transparent 60%); }
+.f-link .in:focus { border-color: #fb923c; box-shadow: 0 0 0 3px rgba(249,115,22,.25); }
+/* ===================== PHONE & SMALL SCREENS ===================== */
+html, body { max-width: 100%; overflow-x: hidden; }
+.modal { padding: max(8px, env(safe-area-inset-top)) 8px max(8px, env(safe-area-inset-bottom)); }
+.sheet { -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
+@media (max-width: 640px) {
+    .glass { -webkit-backdrop-filter: blur(12px) saturate(140%); backdrop-filter: blur(12px) saturate(140%); }
+    .top { padding: 8px 10px; gap: 8px; }
+    .brand { gap: 7px; min-width: 0; } .brand svg { width: 26px; height: 26px; }
+    .brand b { font-size: 14px; white-space: nowrap; } .brand small { font-size: 8.5px; letter-spacing: .18em; white-space: nowrap; }
+    .top nav { gap: 4px; flex: none; align-items: center; }
+    .top nav .pill { width: 34px; height: 34px; padding: 0; justify-content: center; }
+    .live { font-size: 0; gap: 0; } .live i { width: 9px; height: 9px; }
+    .tg { transform: scale(.82); transform-origin: right center; margin-left: -8px; }
+    .tg-theme { transform: scale(.82); margin: 0 -4px; }
+    .sheet { width: 100%; border-radius: 22px; padding: 18px 14px 14px; max-height: calc(100dvh - 16px); }
+    .sheet h2 { font-size: 18px; padding-right: 40px; } .sheet .sub { font-size: 12.5px; margin-bottom: 12px; }
+    .sheet .x { top: 12px; right: 12px; }
+    .depts, #mReport .depts { grid-template-columns: 1fr; gap: 8px; } #mReport .dg-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .fx-th { display: none; }
+    .fx-r { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto; height: auto; padding: 9px 12px; row-gap: 3px; }
+    .fx-r .no { grid-column: 1; grid-row: 1; } .fx-r .tp { grid-column: 1 / -1; grid-row: 2; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .fx-r .dp, .fx-r .trk { display: none; } .fx-r .fx-st { display: block !important; grid-column: 2; grid-row: 1; justify-self: end; }
+    .ed-bar { gap: 4px; padding: 6px; border-radius: 18px; } .ed-bar .sep { display: none; }
+    .ed-tipline { display: none; }
+    .calsheet .cal-h { flex-direction: column; align-items: stretch; gap: 8px; padding-right: 0; }
+    .calsheet .cal-t { padding-right: 44px; }
+    .calsheet .cal-lg { flex-wrap: wrap; gap: 6px 10px; font-size: 11.5px; justify-content: flex-start; }
+    .calsheet .cal-lg span { white-space: nowrap; }
+    .calsheet .cal-lg #calSum { flex: 1 1 100%; } .calsheet .cal-lg .dp-nav:first-of-type { margin-left: auto; }
+    .calsheet .cal-d { min-height: 52px; padding: 5px; } .calsheet .cal-d b { font-size: 12px; }
+    .late-warn { white-space: normal; font-size: 11px; }
+    .pbw { --pbw-size: clamp(19px, 6.3vw, 38px); max-width: 100%; } .pbw-main { letter-spacing: .03em; }
+    .hero { margin: 10px 0 22px; } .hero p { font-size: 13.5px; padding: 0 6px; }
+    .calsheet .cal-lg .dp-nav { width: 30px; height: 30px; } .calsheet .cal-lg .pill { height: 30px; padding: 0 10px; }
+    .calsheet .cal-g { gap: 4px; }
+    .item { grid-template-columns: 6px minmax(0, 1fr); gap: 10px 12px; padding: 12px 12px 12px 0; } .item .r { grid-column: 2; justify-content: flex-start; flex-wrap: wrap; } .item .m { flex-wrap: wrap; }
+}
+@media (max-width: 400px) { .brand > span { display: none; } }
+@media (max-width: 340px) { #mReport .dg-cards { grid-template-columns: 1fr; } }
+@media (max-height: 500px) and (orientation: landscape) {
+    .top { padding: 6px 14px; }
+    .sheet { max-height: calc(100dvh - 12px); }
+}
 /* ===== calendar popup (admin) ===== */
 .ph-btns { display: inline-flex; gap: 8px; align-items: center; }
 .calbtn { border-color: rgba(52,211,153,.5); }
@@ -814,7 +862,7 @@ html.light .toast.err { color: #fff; }
 .late-warn svg { width: 14px; height: 14px; flex: none; }
 @keyframes lateBlink { 0%, 100% { background: #dc2626; box-shadow: 0 0 0 1.5px #fecaca inset, 0 0 14px rgba(239,68,68,.75); } 50% { background: #f97316; box-shadow: 0 0 0 1.5px #fff inset, 0 0 4px rgba(239,68,68,.2); } }
 @media (max-width: 860px) { .cards { grid-template-columns: 1fr; } .card:not(.fix) { min-height: 0; } .stats { grid-template-columns: repeat(2, 1fr); } .row { grid-template-columns: 1fr; } .pbw { --pbw-size: 34px; } .top nav .txt { display: none; } }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; } }
+
 </style>
 </head>
 <body class="intro-zoom">
@@ -978,7 +1026,7 @@ html.light .toast.err { color: #fff; }
                         <button type="button" data-p="Normal" class="on" style="--pc: var(--normal)"><i></i>Normal</button>
                         <button type="button" data-p="Urgent" style="--pc: var(--urgent)"><i></i>Urgent</button>
                     </div></div>
-                <div class="f"><label class="lbl" data-i="r.link"></label><input class="in" id="iLink" placeholder="https://..." /></div>
+                <div class="f f-link"><label class="lbl"><span data-i="r.link"></span> <em>*</em> <span class="lk-badge" data-i="r.linkimp"></span></label><input class="in" id="iLink" type="url" inputmode="url" autocomplete="off" placeholder="https://... (คัดลอกจากแถบที่อยู่ของหน้าที่มีปัญหา)" data-ip="r.linkph" /></div>
             </div>
             <div class="f"><label class="lbl"><span data-i="r.anydesk"></span> <em>*</em> <span class="ad-badge">AnyDesk</span></label>
                 <div class="ad-in"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2.5l9.5 9.5-9.5 9.5L2.5 12z" fill="#ef443b"/><path d="M12 7.5l4.5 4.5-4.5 4.5L7.5 12z" fill="#fff"/></svg>
@@ -1101,7 +1149,7 @@ var I18N = {
     'r.pickdept': ['เลือกแผนกก่อน แล้วรายชื่อจะแสดงที่นี่', 'Pick a department and the names appear here'],
     'r.topic': ['หัวข้อ', 'Topic'], 'r.topic.ph': ['เช่น หน้า Calendar โหลดช้า / ปุ่ม Approve ไม่แสดง', 'e.g. Calendar page is slow / Approve button missing'],
     'r.desc': ['รายละเอียด', 'Description'], 'r.desc.ph': ['อธิบายปัญหา ขั้นตอนที่ทำ และผลที่เกิดขึ้น', 'What happened, the steps you took and the result'],
-    'r.prio': ['ความเร่งด่วน', 'Priority'], 'r.link': ['ลิงก์หน้าที่มีปัญหา', 'Link of that page'], 'r.person': ['ผู้แจ้ง', 'Person report'], 'r.deptf': ['แผนก', 'Department'],
+    'r.prio': ['ความเร่งด่วน', 'Priority'], 'r.link': ['ลิงก์หน้าที่มีปัญหา', 'Link of the page with the problem'], 'r.linkimp': ['สำคัญ', 'Important'], 'r.linkph': ['https://...  วางลิงก์จากแถบที่อยู่ของหน้าที่มีปัญหา', 'https://...  paste the address of the page with the problem'], 'g.link': ['◀ กรุณาใส่ลิงก์หน้าที่มีปัญหา', '◀ Please paste the link of the page'], 'm.link': ['กรุณาใส่ลิงก์หน้าที่มีปัญหา (คัดลอกจากแถบที่อยู่ของเบราว์เซอร์)', 'Please paste the link of the page with the problem (copy it from the browser address bar)'], 'r.person': ['ผู้แจ้ง', 'Person report'], 'r.deptf': ['แผนก', 'Department'],
     'r.shots': ['ภาพหน้าจอ (หลายภาพได้)', 'Screen capture (several allowed)'],
     'r.paste': ['กด <kbd>PrtSc</kbd> แล้ว <kbd>Ctrl</kbd>+<kbd>V</kbd> ที่นี่ · ลากไฟล์มาวาง · หรือ', 'Press <kbd>PrtSc</kbd> then <kbd>Ctrl</kbd>+<kbd>V</kbd> here · drop files · or'],
     'r.pick': ['เลือกไฟล์', 'Choose files'], 'r.check': ['ตรวจสอบรายละเอียดก่อนยืนยัน', 'Please check before you confirm'],
@@ -1169,12 +1217,17 @@ function closeEl(el, after) {
 /* ---------- keep the report popup inside the window (no scroll): shrink it when it is taller ---------- */
 function fitOne(sh, modal) {
     if (!sh || !modal.classList.contains('on')) return;
+    var vh = (window.visualViewport ? visualViewport.height : window.innerHeight), vw = window.innerWidth, pad = vw < 640 ? 16 : 32;
     sh.style.zoom = 1; sh.style.maxHeight = 'none'; sh.style.overflow = 'visible';
-    var k = Math.min(1, (window.innerHeight - 32) / sh.offsetHeight, (window.innerWidth - 24) / sh.offsetWidth);
-    if (k < 1) sh.style.zoom = Math.max(.55, k).toFixed(3);
+    var k = Math.min(1, (vh - pad) / sh.offsetHeight, (vw - pad) / sh.offsetWidth);
+    if (k >= 1) return;
+    if (vw >= 640 && k >= .72) { sh.style.zoom = k.toFixed(3); return; }
+    // too small to shrink nicely: keep normal size, the popup scrolls inside itself and always fits the screen
+    sh.style.maxHeight = (vh - pad) + 'px'; sh.style.overflow = 'auto';
 }
 function fitSheet() { fitOne($('#sheet'), $('#mReport')); var d = $('#dSheet'); if (d) fitOne(d, $('#mDetail')); }
-window.addEventListener('resize', fitSheet);
+var _fitT = 0; function fitSoon() { clearTimeout(_fitT); _fitT = setTimeout(fitSheet, 60); }
+window.addEventListener('resize', fitSoon); window.addEventListener('orientationchange', fitSoon); if (window.visualViewport) visualViewport.addEventListener('resize', fitSoon);
 /* ---------- binary search: first position where key(arr[i]) >= x ---------- */
 function lowerBound(arr, x, key) {
     var lo = 0, hi = arr.length;
@@ -1553,11 +1606,16 @@ $('#back2').addEventListener('click', function () { step(2); });
 function setPrio(p) { R.prio = p; $$('#iPrio button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-p') === p); }); moveKnob(); }
 function moveKnob() { var on = $('#iPrio button.on'), k = $('#iPrio .knob'); if (!on || !on.offsetWidth) return; k.style.width = on.offsetWidth + 'px'; k.style.transform = 'translateX(' + (on.offsetLeft - 4) + 'px)'; }
 $('#iPrio').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) setPrio(b.getAttribute('data-p')); });
+/* link of the page with the problem: required; "crm.x.com/..." becomes "https://crm.x.com/..." */
+function linkOk(v) { v = String(v || '').trim(); return /^(https?:\/\/)?[^\s.\/]+([.:][^\s\/]+)+(\/\S*)?$/i.test(v) || /^https?:\/\/\S+$/i.test(v); }
+function linkFix(v) { v = String(v || '').trim(); return /^https?:\/\//i.test(v) ? v : 'https://' + v; }
 /* send -> review */
 $('#toStep3').addEventListener('click', function () {
     var topic = $('#iTopic').value.trim(), desc = $('#iDesc').value.trim();
     if (!topic) { $('#iTopic').focus(); toast(T('m.topic'), 1); need('#iTopic'); return; }
     if (!desc) { $('#iDesc').focus(); toast(T('m.desc'), 1); need('#iDesc'); return; }
+    if (!linkOk($('#iLink').value)) { $('#iLink').focus(); toast(T('m.link'), 1); need('#iLink'); return; }
+    $('#iLink').value = linkFix($('#iLink').value);
     var ad = $('#iAny').value.replace(/\D/g, '');
     if (ad.length < 9) { $('#iAny').focus(); toast(T('m.anydesk'), 1); need('#iAny'); return; }
     if (!R.shots.length) { $('#drop').focus(); toast(T('m.shots'), 1); need('#drop'); return; }
@@ -1826,19 +1884,20 @@ $('#iAny').addEventListener('input', function () { var p = this.selectionStart, 
 /* ---------- guide: pulse the next thing to fill, step by step ---------- */
 var GUIDE = { el: null, key: '' };
 function guide() {
-    $$('.alert').forEach(function (x) { var done = x.id === 'drop' ? R.shots.length : (x.id === 'iAny' ? x.value.replace(/\D/g, '').length >= 9 : (x.value || '').trim()); if (done || !x.classList.contains('lead')) clearAlert(x); });
+    $$('.alert').forEach(function (x) { var done = x.id === 'drop' ? R.shots.length : (x.id === 'iAny' ? x.value.replace(/\D/g, '').length >= 9 : x.id === 'iLink' ? linkOk(x.value) : (x.value || '').trim()); if (done || !x.classList.contains('lead')) clearAlert(x); });
     var el = null;
     if ($('#mReport').classList.contains('on')) {
         if ($('#step1').style.display !== 'none') el = !R.dept ? $('#deptList') : (!R.name ? $('.s1names') : $('#toStep2'));
         else if ($('#step2').style.display !== 'none') {
             if (!$('#iTopic').value.trim()) el = $('#iTopic');
             else if (!$('#iDesc').value.trim()) el = $('#iDesc');
-            else if ($('#iAny').value.replace(/\D/g, '').length < 9) el = $('#iAny');
+            else if (!linkOk($('#iLink').value)) el = $('#iLink');
+        else if ($('#iAny').value.replace(/\D/g, '').length < 9) el = $('#iAny');
             else if (!R.shots.length) el = $('#drop');
             else el = $('#toStep3');
         } else el = $('#confirm');
     }
-    var key = el ? ({ deptList: 'g.dept', iTopic: 'g.topic', iDesc: 'g.desc', iAny: 'g.any', drop: 'g.shots', toStep2: 'g.next', toStep3: 'g.send', confirm: 'g.confirm' }[el.id] || (el.classList.contains('s1names') ? 'g.name' : '')) : '';
+    var key = el ? ({ deptList: 'g.dept', iTopic: 'g.topic', iDesc: 'g.desc', iLink: 'g.link', iAny: 'g.any', drop: 'g.shots', toStep2: 'g.next', toStep3: 'g.send', confirm: 'g.confirm' }[el.id] || (el.classList.contains('s1names') ? 'g.name' : '')) : '';
     // same target as before (e.g. still typing in the same field): leave the blinking DOM alone so the animation never restarts
     var tipNow = $('.lead-tip');
     if (el && el === GUIDE.el && key === GUIDE.key && el.classList.contains('lead') && (!key || (tipNow && tipNow.textContent === T(key) && document.contains(tipNow)))) {
@@ -1857,7 +1916,7 @@ function guide() {
     var lbl = el.id === 'deptList' ? el.parentNode.querySelector('.lbl') : (el.classList.contains('s1names') ? el.querySelector('.lbl') : (f && f.querySelector('.lbl')));
     if (lbl) lbl.appendChild(tip);
 }
-['#iTopic', '#iDesc', '#iAny'].forEach(function (s) { $(s).addEventListener('input', guide); });
+['#iTopic', '#iDesc', '#iLink', '#iAny'].forEach(function (s) { $(s).addEventListener('input', guide); });
 /* required field: red glow + small shake */
 function need(sel) {
     var el = $(sel); el.classList.remove('need'); void el.offsetWidth; el.classList.add('need', 'alert');
@@ -2329,7 +2388,7 @@ window.addEventListener('resize', moveKnob);
 /* ================= OPENING: galaxy warp + 3D logo, then zoom into the main menu ================= */
 (function () {
     var box = document.getElementById('intro'); if (!box) return;
-    var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var still = false;
     if (still) { box.remove(); document.body.classList.remove('intro-zoom'); return; }
     var cv = document.getElementById('introCv'), g = cv.getContext('2d'), W, H, stars = [], t0 = performance.now(), raf, done = false;
     function size() { W = cv.width = innerWidth; H = cv.height = innerHeight; }
@@ -2361,7 +2420,6 @@ window.addEventListener('resize', moveKnob);
    every key typed in a text box: the box glows, the typed character pops up and fades,
    and a few sparks fly from the caret (caret position found with a hidden mirror of the box). */
 (function () {
-    var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches; if (still) return;
     var mirror = document.createElement('div'); mirror.style.cssText = 'position:absolute;visibility:hidden;white-space:pre-wrap;word-wrap:break-word;top:0;left:-9999px;';
     document.body.appendChild(mirror);
     var COLS = ['#a5f3fc', '#c4b5fd', '#99f6e4', '#fde68a'];
@@ -2398,13 +2456,15 @@ window.addEventListener('resize', moveKnob);
    a click sends a pulse that pushes them away. */
 (function () {
     var cv = document.getElementById('dbg'); if (!cv || !cv.getContext) return;
-    var g = cv.getContext('2d'), W = 0, H = 0, DPR = Math.min(1.5, window.devicePixelRatio || 1);
+    var g = cv.getContext('2d'), W = 0, H = 0, small = Math.min(innerWidth, innerHeight) < 640, DPR = Math.min(small ? 1.25 : 1.5, window.devicePixelRatio || 1), lastW = 0;
     var nodes = [], packets = [], rain = [], pulses = [], mouse = { x: -9999, y: -9999, tx: -9999, ty: -9999, on: false }, par = { x: 0, y: 0 };
     var COLS = ['#7dd3fc', '#a5b4fc', '#99f6e4', '#c4b5fd'], HEX = '0123456789ABCDEF{}[]<>#$';
-    var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var still = false;   // keep the background alive on every device
     function size() {
-        W = innerWidth; H = innerHeight; cv.width = W * DPR; cv.height = H * DPR; g.setTransform(DPR, 0, 0, DPR, 0, 0);
-        var n = Math.round(Math.min(110, Math.max(40, W * H / 16000)));
+        var nw = innerWidth, nh = innerHeight, keep = lastW && nw === lastW && nodes.length;   // phone address bar only changes the height: keep the network moving
+        W = nw; H = nh; cv.width = W * DPR; cv.height = H * DPR; g.setTransform(DPR, 0, 0, DPR, 0, 0);
+        if (keep) return; lastW = nw;
+        var n = Math.round(Math.min(small ? 46 : 110, Math.max(small ? 28 : 40, W * H / (small ? 12000 : 16000))));
         nodes = []; for (var i = 0; i < n; i++) nodes.push({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .35, vy: (Math.random() - .5) * .35,
             r: 1.4 + Math.random() * 2, db: i % 7 === 0, c: COLS[i % COLS.length], z: .4 + Math.random() * .6 });
         rain = []; var cols = Math.floor(W / 38); for (var k = 0; k < cols; k++) rain.push({ x: k * 38 + 10, y: Math.random() * H, sp: .4 + Math.random() * 1.1, ch: [], z: .3 + Math.random() * .5 });
@@ -2472,12 +2532,13 @@ window.addEventListener('resize', moveKnob);
         g.globalAlpha = 1;
     }
     var raf = 0; function loop() { frame(); raf = requestAnimationFrame(loop); }
-    addEventListener('resize', function () { size(); if (still) frame(); });
+    var rzT = 0; addEventListener('resize', function () { clearTimeout(rzT); rzT = setTimeout(size, 120); });
     addEventListener('pointermove', function (e) { mouse.tx = e.clientX; mouse.ty = e.clientY; if (!mouse.on) { mouse.x = mouse.tx; mouse.y = mouse.ty; } mouse.on = true; }, { passive: true });
     document.addEventListener('pointerleave', function () { mouse.on = false; });
+    addEventListener('pointerup', function (e) { if (e.pointerType !== 'mouse') setTimeout(function () { mouse.on = false; }, 350); }, { passive: true });
     addEventListener('blur', function () { mouse.on = false; });
     addEventListener('pointerdown', function (e) { pulses.push({ x: e.clientX, y: e.clientY, r: 4, a: .7 }); }, { passive: true });
-    document.addEventListener('visibilitychange', function () { if (document.hidden) cancelAnimationFrame(raf); else if (!still) loop(); });
+    document.addEventListener('visibilitychange', function () { cancelAnimationFrame(raf); if (!document.hidden) loop(); });
     size(); if (still) frame(); else loop();
 })();
 </script>
