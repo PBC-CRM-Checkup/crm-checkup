@@ -809,6 +809,61 @@ html.light .toast.err { color: #fff; }
 .lk-how b { display: inline-grid; place-items: center; width: 16px; height: 16px; border-radius: 50%; background: #f97316; color: #fff; font-size: 10px; margin-right: 2px; }
 .lk-how i { font-style: normal; opacity: .5; margin: 0 2px; }
 .lk-how kbd { font: 700 10.5px/1 inherit; padding: 2px 5px; border-radius: 5px; border: 1px solid var(--line); background: rgba(255,255,255,.08); }
+/* ===== notification bubble (admin) ===== */
+.nb { position: fixed; z-index: 46; left: 0; top: 0; width: 58px; height: 58px; border-radius: 50%; border: 1px solid rgba(255,255,255,.35); display: none; place-items: center; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none;
+    color: #fff; background: radial-gradient(circle at 32% 28%, #7dd3fc, #6366f1 60%, #4338ca); box-shadow: 0 14px 34px rgba(67,56,202,.45), inset 0 1px 0 rgba(255,255,255,.5), inset 0 -6px 14px rgba(30,27,75,.35); padding: 0; }
+.nb.on { display: grid; animation: nbIn .5s cubic-bezier(.34,1.56,.64,1) both; }
+.nb.snap { transition: left .42s cubic-bezier(.34,1.4,.64,1), top .42s cubic-bezier(.34,1.4,.64,1); }
+.nb.drag { cursor: grabbing; transform: scale(1.1); box-shadow: 0 24px 50px rgba(67,56,202,.55), inset 0 1px 0 rgba(255,255,255,.5); }
+.nb:hover:not(.drag) { transform: scale(1.06); } .nb { transition: transform .25s cubic-bezier(.34,1.56,.64,1), box-shadow .2s ease; }
+.nb.open { transform: scale(.94); }
+.nb-bell { width: 26px; height: 26px; transform-origin: 50% 10%; }
+.nb:not(.zero) .nb-bell { animation: nbRing 3.2s ease-in-out infinite; }
+.nb.ping .nb-bell { animation: nbRing .9s ease-in-out 3; }
+.nb-ring { position: absolute; inset: -2px; border-radius: 50%; border: 2px solid rgba(125,211,252,.8); opacity: 0; pointer-events: none; }
+.nb:not(.zero) .nb-ring { animation: nbPulse 2.2s ease-out infinite; }
+.nb.late .nb-ring { border-color: rgba(248,113,113,.9); }
+.nb.late { background: radial-gradient(circle at 32% 28%, #fda4af, #ef4444 55%, #b91c1c); box-shadow: 0 14px 34px rgba(220,38,38,.45), inset 0 1px 0 rgba(255,255,255,.5); }
+.nb-n { position: absolute; top: -4px; right: -4px; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; display: grid; place-items: center; font-size: 11.5px; font-weight: 900;
+    color: #fff; background: #ef4444; border: 2px solid #fff; box-shadow: 0 4px 10px rgba(239,68,68,.5); }
+.nb.zero .nb-n { background: #64748b; box-shadow: none; }
+.nb.bump .nb-n, .nb.ping .nb-n { animation: nbBump .6s cubic-bezier(.34,1.56,.64,1); }
+.nb.ping { animation: nbShake .6s ease 2; }
+@keyframes nbIn { from { transform: scale(.2); opacity: 0; } }
+@keyframes nbRing { 0%, 70%, 100% { transform: rotate(0); } 74% { transform: rotate(16deg); } 78% { transform: rotate(-14deg); } 82% { transform: rotate(10deg); } 86% { transform: rotate(-6deg); } 90% { transform: rotate(3deg); } }
+@keyframes nbPulse { 0% { transform: scale(1); opacity: .9; } 100% { transform: scale(1.7); opacity: 0; } }
+@keyframes nbBump { 0% { transform: scale(1); } 40% { transform: scale(1.5); } 100% { transform: scale(1); } }
+@keyframes nbShake { 0%, 100% { translate: 0 0; } 20% { translate: -4px 0; } 40% { translate: 4px 0; } 60% { translate: -3px 0; } 80% { translate: 2px 0; } }
+.nb-pop.glass { background: linear-gradient(160deg, rgba(30,34,78,.92), rgba(14,17,44,.94)); -webkit-backdrop-filter: blur(26px) saturate(160%); backdrop-filter: blur(26px) saturate(160%); }
+html.light .nb-pop.glass { background: linear-gradient(160deg, rgba(255,255,255,.96), rgba(241,245,252,.94)); }
+.nb-pop { position: fixed; z-index: 47; display: none; max-height: min(460px, calc(100dvh - 24px)); flex-direction: column; border-radius: 22px; padding: 12px; box-shadow: 0 30px 70px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.25); }
+.nb-pop.on { display: flex; animation: nbPopIn .32s cubic-bezier(.2,.9,.25,1.15) both; }
+.nb-pop.closing { animation: nbPopOut .2s ease forwards; }
+@keyframes nbPopIn { from { opacity: 0; transform: scale(.6); } } @keyframes nbPopOut { to { opacity: 0; transform: scale(.7); } }
+.nb-h { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 2px 4px 10px; border-bottom: 1px solid var(--line); margin-bottom: 8px; }
+.nb-h span { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+.nb-h i { width: 8px; height: 8px; border-radius: 50%; background: #fbbf24; box-shadow: 0 0 0 4px rgba(251,191,36,.2); }
+.nb-h em { font-style: normal; font-weight: 900; font-size: 12px; padding: 1px 8px; border-radius: 999px; background: rgba(251,191,36,.2); color: #fde68a; }
+.nb-x { width: 28px; height: 28px; border-radius: 50%; border: 0; background: rgba(255,255,255,.12); color: var(--ink); font-size: 18px; line-height: 1; cursor: pointer; }
+.nb-list { overflow: auto; display: flex; flex-direction: column; gap: 6px; padding: 2px; overscroll-behavior: contain; }
+.nb-r { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px; width: 100%; text-align: left; padding: 9px 10px; border-radius: 14px; border: 1px solid rgba(255,255,255,.08);
+    background: rgba(255,255,255,.06); color: var(--ink); cursor: pointer; animation: nbRow .35s cubic-bezier(.2,.8,.2,1) both; transition: background .15s ease, transform .2s cubic-bezier(.34,1.56,.64,1); }
+.nb-r:hover { background: rgba(255,255,255,.14); transform: translateX(3px); }
+.nb-r.lt { border-color: rgba(248,113,113,.45); background: rgba(239,68,68,.10); }
+@keyframes nbRow { from { opacity: 0; transform: translateY(6px); } }
+.nb-sys { min-width: 76px; text-align: center; font-size: 10px; font-weight: 900; padding: 4px 7px; border-radius: 8px; color: #fff; background: var(--c); }
+.nb-m { display: flex; flex-direction: column; min-width: 0; }
+.nb-t { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 11.5px; font-weight: 800; color: #a5f3fc; }
+.nb-new { font-style: normal; font-family: inherit; font-size: 9.5px; font-weight: 900; padding: 1px 6px; border-radius: 999px; background: #22c55e; color: #fff; margin-left: 4px; animation: nbBlink 1.2s ease-in-out infinite; }
+@keyframes nbBlink { 50% { opacity: .45; } }
+.nb-tp { font-weight: 700; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nb-who { font-size: 11.5px; color: var(--ink2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nb-ago { font-size: 11px; color: var(--ink2); white-space: nowrap; } .nb-ago.lt { color: #fca5a5; font-weight: 800; }
+.nb-empty { padding: 22px 8px; text-align: center; color: var(--ink2); font-size: 13px; }
+.nb-all { margin-top: 10px; height: 36px; border-radius: 12px; border: 1px solid var(--line); background: rgba(255,255,255,.08); color: var(--ink); font-weight: 800; font-size: 12.5px; cursor: pointer; }
+.nb-all:hover { background: rgba(255,255,255,.16); }
+html.light .nb-t { color: #0369a1; } html.light .nb-h em { color: #92400e; } html.light .nb-r { background: rgba(255,255,255,.6); border-color: rgba(15,23,42,.06); } html.light .nb-x { background: rgba(15,23,42,.06); }
+@media (max-width: 640px) { .nb { width: 52px; height: 52px; } .nb-bell { width: 23px; height: 23px; } }
 /* ===================== PHONE & SMALL SCREENS ===================== */
 html, body { max-width: 100%; overflow-x: hidden; }
 .modal { padding: max(8px, env(safe-area-inset-top)) 8px max(8px, env(safe-area-inset-bottom)); }
@@ -1184,7 +1239,7 @@ var I18N = {
     'm.adminoff': ['ออกจากโหมด Admin', 'Admin mode off'],
     't.now': ['เมื่อสักครู่', 'just now'], 't.min': ['{0} นาทีที่แล้ว', '{0} min ago'], 't.hr': ['{0} ชม.ที่แล้ว', '{0} h ago'], 't.day': ['{0} วันที่แล้ว', '{0} days ago'],
     'theme.dark': ['โหมดมืด', 'Dark'], 'r.anydesk': ['เลข AnyDesk สำหรับรีโมต', 'AnyDesk remote ID'], 'r.anydesk.ph': ['เช่น 123 456 789', 'e.g. 123 456 789'],
-    'ad.copy': ['คลิกเพื่อคัดลอก', 'Click to copy'], 'm.anydesk': ['กรุณากรอกเลข AnyDesk (9-10 หลัก)', 'Please enter your AnyDesk ID (9-10 digits)'], 'm.shots': ['กรุณาแนบภาพหน้าจออย่างน้อย 1 ภาพ', 'Please add at least one screenshot'], 'ad.copied': ['คัดลอกเลข AnyDesk แล้ว', 'AnyDesk ID copied'], 'nm.copied': ['คัดลอกชื่อแล้ว', 'Name copied'], 'late.msg': ['ยังไม่มีการรับเรื่องเกิน 5 นาที กรุณาแจ้ง @Mr.Norawid ผ่าน LINE กลุ่ม CRM PBC Internal', 'Not picked up for 5+ min. Please tag @Mr.Norawid in LINE group "CRM PBC Internal"'], 'theme.light': ['โหมดสว่าง', 'Light']
+    'ad.copy': ['คลิกเพื่อคัดลอก', 'Click to copy'], 'm.anydesk': ['กรุณากรอกเลข AnyDesk (9-10 หลัก)', 'Please enter your AnyDesk ID (9-10 digits)'], 'm.shots': ['กรุณาแนบภาพหน้าจออย่างน้อย 1 ภาพ', 'Please add at least one screenshot'], 'ad.copied': ['คัดลอกเลข AnyDesk แล้ว', 'AnyDesk ID copied'], 'nm.copied': ['คัดลอกชื่อแล้ว', 'Name copied'], 'nb.title': ['เรื่องใหม่รอรับ', 'New issues waiting'], 'nb.empty': ['ไม่มีเรื่องใหม่ค้างอยู่ 🎉', 'No new issues waiting 🎉'], 'nb.all': ['ดูทั้งหมดในหน้าสถานะ', 'Open all in status page'], 'nb.new': ['ใหม่', 'NEW'], 'nb.ping': ['มีเรื่องใหม่: {0}', 'New issue: {0}'], 'nb.tip': ['แจ้งเตือนเรื่องใหม่ · ลากย้ายได้', 'New issue alerts · drag to move'], 'late.msg': ['ยังไม่มีการรับเรื่องเกิน 5 นาที กรุณาแจ้ง @Mr.Norawid ผ่าน LINE กลุ่ม CRM PBC Internal', 'Not picked up for 5+ min. Please tag @Mr.Norawid in LINE group "CRM PBC Internal"'], 'theme.light': ['โหมดสว่าง', 'Light']
 };
 var LANG = (function () { try { return localStorage.getItem('crmck-lang') || 'th'; } catch (e) { return 'th'; } })();
 function T(k) { var e = I18N[k], s = e ? e[LANG === 'en' ? 1 : 0] : k, a = arguments; return s.replace(/\{(\d)\}/g, function (m, i) { return a[+i + 1]; }); }
@@ -1442,8 +1497,8 @@ var channel = ('BroadcastChannel' in window) ? new BroadcastChannel('crm-checkup
 function publish(it) { if (channel) channel.postMessage({ type: 'upsert', issue: strip(it) }); }
 function strip(it) { var c = Object.assign({}, it); delete c._hay; return c; }
 function onRemote(type, it) {
-    if (type === 'upsert') { IDX.upsert(it); refresh(it.id); }
-    if (type === 'delete') { removeItemUI(it.id); }
+    if (type === 'upsert') { var isNew = !IDX.byId.has(it.id); IDX.upsert(it); refresh(it.id); if (isNew && it.status === 'new' && window.NB) NB.ping(it); else if (window.NB) NB.render(); }
+    if (type === 'delete') { removeItemUI(it.id); if (window.NB) setTimeout(NB.render, 600); }
 }
 if (channel) channel.onmessage = function (e) { if (e.data && e.data.issue) onRemote(e.data.type, e.data.issue); };
 
@@ -1978,6 +2033,7 @@ function refresh(id) {
         } else renderStatus();
     } else renderHome();
     if ($('#mDetail').classList.contains('on') && DT === id) openDetail(id);
+    if (window.NB) NB.render();
 }
 
 /* ================= DATE FILTER: day / week / month, each with its own picker popup ================= */
@@ -2063,7 +2119,7 @@ document.body.insertAdjacentHTML('beforeend', '<div class="modal" id="mCal"><div
 $('#mCal').addEventListener('mousedown', function (e) { if (e.target.id === 'mCal') { closeDayPop(); closeEl($('#mCal')); } });
 $('#mCal [data-calclose]').addEventListener('click', function () { closeDayPop(); closeEl($('#mCal')); });
 $('#calBtn').addEventListener('click', function () { var n = new Date(); CAL.y = n.getFullYear(); CAL.m = n.getMonth(); CAL.dir = 0; renderCal(); openEl($('#mCal')); });
-function showCalBtn() { var b = $('#calBtn'); if (state.admin) { b.style.display = ''; b.classList.remove('pop-in'); void b.offsetWidth; b.classList.add('pop-in'); } else { b.style.display = 'none'; if ($('#mCal').classList.contains('on')) closeEl($('#mCal')); } }
+function showCalBtn() { if (window.NB) NB.render(); var b = $('#calBtn'); if (state.admin) { b.style.display = ''; b.classList.remove('pop-in'); void b.offsetWidth; b.classList.add('pop-in'); } else { b.style.display = 'none'; if ($('#mCal').classList.contains('on')) closeEl($('#mCal')); } }
 /* ---------- month calendar dashboard: done / total per day; green = all done, yellow = some still open ---------- */
 var CAL = { y: new Date().getFullYear(), m: new Date().getMonth(), dir: 0 };
 var DONE = { fixed: 1, closed: 1 };
@@ -2326,7 +2382,7 @@ function pinKey(k) {
             if (pinHash(PIN.v) === ADMIN_PIN_HASH) {
                 vaultUnlock(PIN.v);
                 box.classList.add('ok'); $('#pinMsg').textContent = T('pin.ok');
-                setTimeout(function () { closeEl($('#mPin')); state.admin = true; $('#adminTxt').textContent = 'Admin ✓'; $('#adminBtn').classList.add('on'); toast(T('m.admin')); showCalBtn(); if (state.view === 'status') renderStatus(); }, 650);
+                setTimeout(function () { closeEl($('#mPin')); state.admin = true; $('#adminTxt').textContent = 'Admin ✓'; $('#adminBtn').classList.add('on'); toast(T('m.admin')); showCalBtn(); try { if (window.Notification && Notification.permission === 'default') Notification.requestPermission(); } catch (er) { } if (state.view === 'status') renderStatus(); }, 650);
             } else {
                 box.classList.remove('bad'); void box.offsetWidth; box.classList.add('bad'); $('#pinMsg').textContent = T('pin.bad');
                 setTimeout(function () { PIN.v = ''; PIN.busy = false; pinDraw(); box.classList.remove('bad'); }, 650);
@@ -2381,9 +2437,102 @@ $('#themeTg').addEventListener('click', function (e) { setTheme(document.documen
 (function () { var m = 'dark'; try { m = localStorage.getItem('crmck-theme') || 'dark'; } catch (e) { } document.documentElement.classList.toggle('light', m === 'light');
     $('#langTg').classList.toggle('en', LANG === 'en'); $$('#langTg button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-lang') === LANG); }); applyI18n(); })();
 
+
+/* ================= NOTIFICATION BUBBLE (Admin): new issues, drag anywhere, snaps to the nearest screen edge,
+   click -> mini popup list, click a row -> detail popup ================= */
+var NB = (function () {
+    var SZ = 58, M = 14, KEY = 'crm-nb-pos', SEEN = 'crm-nb-seen';
+    document.body.insertAdjacentHTML('beforeend',
+        '<button type="button" class="nb" id="nBub" aria-label="notifications"><span class="nb-ring"></span>' +
+        '<svg class="nb-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path class="nb-clap" d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>' +
+        '<b class="nb-n" id="nCount">0</b></button>' +
+        '<div class="nb-pop glass" id="nPop"><div class="nb-h"><span><i></i><b data-i="nb.title"></b> <em id="nPopN"></em></span><button type="button" class="nb-x" aria-label="close">×</button></div><div class="nb-list" id="nList"></div>' +
+        '<button type="button" class="nb-all" data-i="nb.all"></button></div>');
+    var bub = $('#nBub'), pop = $('#nPop'), pos = null, drag = null, lastN = -1;
+    try { pos = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { }
+    var seen = 0; try { seen = +localStorage.getItem(SEEN) || 0; } catch (e) { }
+    function vw() { return document.documentElement.clientWidth; } function vh() { return window.innerHeight; }
+    function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+    function place(x, y, anim) { bub.classList.toggle('snap', !!anim); bub.style.left = x + 'px'; bub.style.top = y + 'px'; }
+    function snap(x, y) {   // magnet: go to the nearest edge (left / right / top / bottom)
+        var W = vw(), H = vh(), top = 70, d = [x - M, W - SZ - M - x, y - top, H - SZ - M - y], k = d.indexOf(Math.min.apply(null, d));
+        x = clamp(x, M, W - SZ - M); y = clamp(y, top, H - SZ - M);
+        if (k === 0) x = M; else if (k === 1) x = W - SZ - M; else if (k === 2) y = top; else y = H - SZ - M;
+        return { x: x, y: y, e: ['l', 'r', 't', 'b'][k] };
+    }
+    function home() { SZ = bub.offsetWidth || SZ; var p = pos ? snap(pos.x * vw(), pos.y * vh()) : { x: vw() - SZ - M, y: vh() - SZ - M - 6, e: 'r' }; place(p.x, p.y, false); bub.setAttribute('data-e', p.e); }
+    bub.addEventListener('pointerdown', function (e) {
+        if (e.button !== 0) return; SZ = bub.offsetWidth || SZ; var r = bub.getBoundingClientRect();
+        drag = { id: e.pointerId, sx: e.clientX, sy: e.clientY, ox: e.clientX - r.left, oy: e.clientY - r.top, moved: false };
+        bub.setPointerCapture(e.pointerId);
+    });
+    bub.addEventListener('pointermove', function (e) {
+        if (!drag || e.pointerId !== drag.id) return;
+        if (!drag.moved && Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) < 6) return;
+        if (!drag.moved) { drag.moved = true; bub.classList.add('drag'); closePop(); }
+        place(clamp(e.clientX - drag.ox, 0, vw() - SZ), clamp(e.clientY - drag.oy, 0, vh() - SZ), false);
+    });
+    function up(e) {
+        if (!drag || e.pointerId !== drag.id) return; var d = drag; drag = null; bub.classList.remove('drag');
+        if (!d.moved) { togglePop(); return; }
+        var r = bub.getBoundingClientRect(), p = snap(r.left, r.top); place(p.x, p.y, true); bub.setAttribute('data-e', p.e);
+        pos = { x: p.x / vw(), y: p.y / vh() }; try { localStorage.setItem(KEY, JSON.stringify(pos)); } catch (er) { }
+    }
+    bub.addEventListener('pointerup', up); bub.addEventListener('pointercancel', up);
+    bub.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); togglePop(); } });
+    function list() { return Array.from(IDX.byId.values()).filter(function (it) { return it.status === 'new'; }).sort(function (a, b) { return b.created - a.created; }); }
+    function render() {
+        var on = !!state.admin, was = bub.classList.contains('on'); bub.classList.toggle('on', on); if (!on) { closePop(); return; } if (!was) home();
+        var L = list(), n = L.length; $('#nCount').textContent = n > 99 ? '99+' : n; bub.classList.toggle('zero', !n);
+        bub.classList.toggle('late', L.some(isLate)); bub.title = T('nb.tip');
+        if (n > lastN && lastN >= 0) { bub.classList.remove('bump'); void bub.offsetWidth; bub.classList.add('bump'); } lastN = n;
+        $('#nPopN').textContent = n;
+        $('#nList').innerHTML = n ? L.slice(0, 50).map(function (it, i) { var s = SYS[it.sys];
+            return '<button type="button" class="nb-r' + (isLate(it) ? ' lt' : '') + '" data-nid="' + it.id + '" style="--c:' + s.c + ';animation-delay:' + Math.min(i, 8) * .04 + 's">' +
+                '<span class="nb-sys">' + esc(s.name) + '</span><span class="nb-m"><span class="nb-t">' + esc(it.no) + (it.created > seen ? ' <i class="nb-new">' + T('nb.new') + '</i>' : '') + '</span>' +
+                '<span class="nb-tp">' + esc(it.topic) + '</span><span class="nb-who">' + esc(it.name) + ' · ' + esc(it.dept) + '</span></span>' +
+                '<span class="nb-ago' + (isLate(it) ? ' lt' : '') + '">' + ago(it.created) + '</span></button>'; }).join('')
+            : '<div class="nb-empty">' + T('nb.empty') + '</div>';
+        if (pop.classList.contains('on')) placePop();
+    }
+    function placePop() {   // open toward the middle of the screen, always fully on screen
+        var r = bub.getBoundingClientRect(), W = vw(), H = vh(), pw = Math.min(360, W - 24);
+        pop.style.width = pw + 'px'; var ph = pop.offsetHeight;
+        var x = r.left + SZ / 2 < W / 2 ? r.right + 10 : r.left - pw - 10, y = r.top + SZ / 2 < H / 2 ? r.top : r.bottom - ph;
+        if (x < 12 || x + pw > W - 12) { x = clamp(r.left + SZ / 2 - pw / 2, 12, W - pw - 12); y = r.top + SZ / 2 < H / 2 ? r.bottom + 10 : r.top - ph - 10; }
+        pop.style.left = clamp(x, 12, W - pw - 12) + 'px'; pop.style.top = clamp(y, 12, H - ph - 12) + 'px';
+        pop.style.transformOrigin = (r.left + SZ / 2 - x) + 'px ' + (r.top + SZ / 2 - y) + 'px';
+    }
+    function openPop() { render(); pop.classList.remove('closing'); pop.classList.add('on'); placePop(); bub.classList.add('open');
+        seen = Date.now(); try { localStorage.setItem(SEEN, seen); } catch (e) { } }
+    function closePop() { if (!pop.classList.contains('on')) return; pop.classList.add('closing'); bub.classList.remove('open');
+        setTimeout(function () { pop.classList.remove('on', 'closing'); render(); }, 200); }
+    function togglePop() { pop.classList.contains('on') ? closePop() : openPop(); }
+    pop.addEventListener('click', function (e) {
+        var r = e.target.closest('[data-nid]'); if (r) { closePop(); openDetail(r.getAttribute('data-nid')); return; }
+        if (e.target.closest('.nb-x')) closePop();
+        if (e.target.closest('.nb-all')) { closePop(); state.f.status = 'new'; state.page = 1; if (state.view !== 'status') go('status'); else renderStatus(); }
+    });
+    document.addEventListener('pointerdown', function (e) { if (pop.classList.contains('on') && !pop.contains(e.target) && !bub.contains(e.target)) closePop(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closePop(); });
+    var rz = 0; addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(function () { home(); if (pop.classList.contains('on')) placePop(); }, 80); });
+    function ping(it) {   // a brand-new issue arrived through the realtime channel
+        render(); if (!state.admin) return;
+        bub.classList.remove('ping'); void bub.offsetWidth; bub.classList.add('ping');
+        toast('🔔 ' + T('nb.ping', it.no + ' · ' + it.topic));
+        try { if (window.Notification && Notification.permission === 'granted' && document.hidden) new Notification('CRM CHECKUP · ' + it.no, { body: it.topic + '\n' + it.name + ' · ' + it.dept, tag: it.id }); } catch (e) { }
+        try { var A = window.AudioContext || window.webkitAudioContext; if (A) { var ac = NB._ac || (NB._ac = new A()), o = ac.createOscillator(), g = ac.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(880, ac.currentTime); o.frequency.setValueAtTime(1320, ac.currentTime + .12);
+            g.gain.setValueAtTime(.0001, ac.currentTime); g.gain.exponentialRampToValueAtTime(.12, ac.currentTime + .02); g.gain.exponentialRampToValueAtTime(.0001, ac.currentTime + .35); o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime + .36); } } catch (e) { }
+    }
+    setInterval(function () { if (state.admin) render(); }, 30000);   // "x min ago" and the 5-minute late colour stay fresh
+    home(); applyI18n && applyI18n();
+    return { render: render, ping: ping, open: openPop, close: closePop };
+})();
+window.NB = NB;
+
 /* ---------- start ---------- */
 Backend.open().catch(function (er) { console.warn('[CRM] Firebase not available, using this browser only', er); Backend = LocalBackend; setLive(false); return Backend.open(); }).then(function () { return Backend.all(); }).then(function (rows) {
-    rows.forEach(function (it) { IDX.upsert(it); });
+    rows.forEach(function (it) { IDX.upsert(it); }); if (window.NB) NB.render();
     var v = (location.hash || '#home').slice(1); go(v === 'status' ? 'status' : 'home');
 });
 window.addEventListener('resize', moveKnob);
